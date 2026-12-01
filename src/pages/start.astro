@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import LinkButton from '../components/LinkButton.astro';
-import { github, release, source } from '../data/site';
+import { github, release, releaseUrl, source } from '../data/site';
 ---
 
 <Base
@@ -37,19 +37,31 @@ import { github, release, source } from '../data/site';
           <li>Confirm the installation when Chrome asks.</li>
           <li>Open Chrome’s Extensions menu, pin Ostrilo, and select its icon to get started.</li>
         </ol>
-        <p>Your identity stays in a local browser vault. You don’t need an Ostrilo account.</p>
+        <p>
+          The Chrome Web Store currently offers {release.storeVersion}. You can download{' '}
+          {release.version} from the <a href={releaseUrl(release.version)}>GitHub release</a>.
+        </p>
+        <p>
+          <strong>Already using an unpacked copy of 0.10.0?</strong> Back up every key in Settings
+          and verify each file before upgrading. Chrome can open the new build with a different
+          extension ID and an empty vault. Keep the old installation until you restore and verify
+          every identity. Recreate site permissions in the new vault. Store installations keep their
+          extension ID.
+        </p>
       </section>
       <section id="first-use">
         <h2>Make your first signing decision.</h2>
         <ol>
           <li>
             <strong>Set up an identity.</strong> Create a new key or import your existing Nostr
-            identity, then set your vault password.
+            identity, then set your vault password. In a hurry, choose Quick start: it needs only a
+            password and makes one identity.
           </li>
           <li>
             <strong>Keep your backup.</strong> When creating your first identity, save the encrypted
-            onboarding backup and keep its passphrase separately. Preserve an independent copy of
-            any key you import.
+            onboarding backup and keep its passphrase separately. Quick start leaves this for later,
+            and Home reminds you until you make one. Any key can be backed up from Settings.
+            Preserve an independent copy of any key you import.
           </li>
           <li>
             <strong>Connect a Nostr website.</strong> Choose its browser-extension sign-in option on
@@ -71,7 +83,7 @@ import { github, release, source } from '../data/site';
           Prefer to build from source? You’ll need Git, Node.js 22, pnpm 11.5.2, and a desktop
           browser. These commands build the extension, rather than this website.
         </p>
-        <pre tabindex="0"><code>git clone https://github.com/macro88/ostrilo.git
+        <pre tabindex="0"><code>git clone --branch v{release.version} https://github.com/macro88/ostrilo.git
 cd ostrilo
 pnpm install --frozen-lockfile
 pnpm run build</code></pre>
@@ -116,6 +128,14 @@ pnpm run build</code></pre>
           </p>
         </details>
         <details>
+          <summary>Can I back up a key after setup?</summary>
+          <p>
+            Yes. In Settings, open Keys & Identities and choose <strong>Back up</strong> on any key.
+            Enter your vault password, save the encrypted file, then open it with its passphrase so
+            Ostrilo can check that it holds that key.
+          </p>
+        </details>
+        <details>
           <summary>Does the site get my private key?</summary>
           <p>
             No. It receives your public key after consent, or a signed event after approval or a
@@ -125,8 +145,10 @@ pnpm run build</code></pre>
         <details>
           <summary>Can I choose my own relays?</summary>
           <p>
-            Yes. Manage relay addresses in Ostrilo’s settings. They’re used to look up and publish
-            your Nostr profile.
+            Yes. Settings → Relays controls the discovery relays on this device. In{' '}
+            {release.version}, you can also publish a separate read/write list for each identity.
+            New keys publish a starter list by default. Clear the checkbox during creation to skip
+            it. Imported and existing keys publish when you choose.
           </p>
         </details>
         <details>

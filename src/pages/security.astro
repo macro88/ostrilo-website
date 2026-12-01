@@ -44,7 +44,10 @@ import { github, source } from '../data/site';
         <h2>Trust is specific to each site.</h2>
         <p>
           A site must have your consent to read your public key, even if you’ve given it a high
-          trust level. You can grant or refuse access, and manage that choice later in Permissions.
+          trust level. That consent belongs to one identity: a site you allow for one key asks again
+          after you switch to another, so it learns only the identities you choose to show it. You
+          can grant or refuse access, and Permissions lists each grant by identity so you can revoke
+          one at a time.
         </p>
         <p>
           Choose which event kinds a trusted site can sign without a prompt. Text notes, deletion
@@ -61,8 +64,16 @@ import { github, source } from '../data/site';
       <section id="locking">
         <h2>Lock when you step away.</h2>
         <p>
-          Lock your vault manually or set an automatic timeout. Password checks protect sensitive
-          actions such as deleting a key, granting high trust, and changing security timeouts.
+          Lock your vault manually or set an automatic timeout. The timeout lasts as long as you set
+          it, even with every Ostrilo window closed, and the lock screen tells you why the vault
+          locked. Password checks protect sensitive actions such as deleting a key, granting high
+          trust, and changing security timeouts.
+        </p>
+        <p>
+          In Chrome, version 0.11.0 adds optional passkey unlock after auto-lock. Your master
+          password is still required after a restart, every 30 days, and before revealing or
+          changing a key. Changing your password turns device unlock off. Firefox uses your master
+          password.
         </p>
         <p>
           You can change your master password from Security settings. The extension re-wraps your
@@ -78,6 +89,12 @@ import { github, source } from '../data/site';
           When creating your first identity during onboarding, save an encrypted backup with a
           separate passphrase. Restore it through the import step in a fresh installation, then
           check that the public key matches.
+        </p>
+        <p>
+          Any key can be backed up later from Settings. Choose <strong>Back up</strong>, confirm
+          your master password, save the encrypted file, then open it to check that it holds that
+          key. The key itself is never shown. A key you create in Settings, or with Quick start,
+          shows <strong>No backup</strong> until you do.
         </p>
         <p>
           Keep the backup and its passphrase separately. Your private key is your identity, so a
@@ -104,7 +121,7 @@ import { github, source } from '../data/site';
           <p>
             For a deeper assessment, the{' '}
             <a href={source('README.md#trust-and-control')}>source README</a> documents the trust
-            boundaries, browser coverage, and review status.
+            boundaries and browser coverage.
           </p>
         </div>
       </section>

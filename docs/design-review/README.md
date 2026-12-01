@@ -84,3 +84,50 @@ accessibility and no-JavaScript checks. The exact store destination and updated
 description/Open Graph metadata were also checked with and without JavaScript.
 Both pinned quality tools remain at 100/100; Astro Check, formatting, production
 build, dependency audit, and the production secret scan pass.
+
+## Ostrilo 0.10.0 content update · 4 November 2026
+
+Content, roadmap, and the two populated home captures were refreshed against
+extension `v0.10.0` (`f36219d`). The captures now come from the extension's
+refreshed design-review images and show the header's own picture. See
+`docs/content-sources.md` for what changed and why.
+
+Reviewed the production build in both themes at 390px and 1440px using
+`node scripts/capture-screenshots.mjs`. Viewed directly: the homepage (light at
+1440px, dark at 390px), roadmap (light at 1440px, dark at 390px), developers
+(dark at 1440px), privacy (dark at 1440px), and the start page opening (light at
+390px). The security page and the remaining theme and width combinations were
+covered by the automated overflow, contrast, and axe checks, not by eye.
+
+- The homepage feature list grew from three items to four. It stays a quiet
+  hairline list and reads evenly beside the capture on desktop and on mobile.
+- The roadmap intro gained a Release notes link. It wraps beside the review date
+  at 390px without overflow.
+- The developers table has a third row for `capabilities`, and a second plain
+  note carries the 0.10.0 behaviour changes. Both use the existing table and
+  note styles. The `signEvent(event)` cell already wrapped before this change.
+- No gradients, accent rails, dot grids, candy colours, or decorative metric
+  cards were introduced.
+
+No visual or interaction findings remain at the tested widths.
+
+### Verification
+
+Astro Check reports no errors, warnings, or hints. Formatting and the production
+build pass. All 30 browser tests pass in Chromium, Firefox, and WebKit, including
+axe in both themes at both widths. aislop and React Doctor each score 100/100
+without suppressed rules, and `pnpm audit` reports no known vulnerabilities.
+
+Advisories published after the last release failed both the audit and the aislop
+floor (zod, undici, and body-parser at high; ip-address, fast-uri, qs, and
+minimatch at moderate). All were transitive through Astro and the quality tools.
+They are fixed with exact-version overrides in `pnpm-workspace.yaml`, which the
+supply-chain policies verified. No ignore list or rule was changed.
+
+## 0.11.0 release review · 1 December 2026
+
+Reviewed the production build at 390px and 1440px in light and Deep Ink. The homepage links the store version to its installation path and the new release to its history. The three release entries retain their dates and individual links when the desktop list stacks on mobile. The installation guide puts the unpacked backup instructions beside the two download options.
+
+The privacy page names the upload hosts and explains starter relay publication. The security page keeps the passkey and master-password conditions together. On the developers page, the mobile table split method names across lines. Keeping the code labels together preserves the full method name while its description wraps.
+
+All 30 tests passed across Chromium, Firefox, and WebKit, including automated accessibility and horizontal overflow checks in both themes. Astro Check reported zero errors, warnings, or hints. React Doctor and aislop each scored 100/100. The dependency audit reported no known vulnerabilities.

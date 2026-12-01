@@ -119,6 +119,9 @@
   color: var(--muted);
   line-height: 1.7;
 }
+.data-table th code {
+  white-space: nowrap;
+}
 .data-table code {
   font-size: 0.8rem;
 }

@@ -11,7 +11,11 @@ import { release, source } from '../data/site';
   <PageIntro label="Privacy" title="Your browser. Your data.">
     <p>
       The extension has no developer server and sends no analytics, telemetry, or crash reports to
-      the developer. Here’s how it handles the data you choose to use.
+      the developer. This page describes GitHub release {release.version}. The{' '}
+      <a href={`https://github.com/macro88/ostrilo/blob/v${release.storeVersion}/PRIVACY.md`}>
+        privacy policy for Chrome Web Store {release.storeVersion}
+      </a>{' '}
+      covers the store version.
     </p>
   </PageIntro>
   <div class="article-layout wrap">
@@ -27,21 +31,36 @@ import { release, source } from '../data/site';
         <h2>Kept in your browser.</h2>
         <p>
           The encrypted key vault, public keys and labels, permissions, relay addresses, settings,
-          and activity records live in local extension storage. The browser may sync one preference:
-          whether Ostrilo opens in the side panel.
+          backup status, a small copy of your own profile picture, and activity records live in
+          local extension storage. The browser may sync one preference: whether Ostrilo opens in the
+          side panel. If you enable passkey unlock in Chrome, your passkey provider may sync the
+          credential. The encrypted vault and the key wrapped for passkey unlock stay in this
+          browser profile.
         </p>
         <p>
           Private keys are encrypted. Activity records and settings are separate local data, and are
           not encrypted like the key vault. Activity includes the site origin, event kind, decision,
-          and a content preview.
+          the reason for a refusal, and a content preview. Backup status holds only a key’s internal
+          ID, whether it’s backed up, and a time. It holds no key or backup file.
+        </p>
+        <p>
+          While the vault is unlocked, Ostrilo makes a harmless call to the browser about every 20
+          seconds so your auto-lock setting can last as long as you chose. It sends nothing
+          anywhere.
         </p>
       </section>
       <section id="network">
         <h2>Connections you can account for.</h2>
         <p>
-          Ostrilo connects to your selected Nostr relays to fetch public profiles and publish
-          profile changes. Relays receive the queried public keys and can see your IP address. The
-          default relay is <code>wss://relay.primal.net</code>.
+          Discovery relays receive the public key being looked up and can see your IP address. The
+          defaults are <code>wss://relay.primal.net</code>, <code>wss://relay.damus.io</code> and{' '}
+          <code>wss://nos.lol</code>. Saving a profile publishes it to discovery relays and the
+          identity’s write relays.
+        </p>
+        <p>
+          New keys publish a starter relay list by default. Clear the checkbox when creating the key
+          to skip publication. Existing and imported keys publish only when you choose. A published
+          list is public, and relays can keep it indefinitely.
         </p>
         <p>
           Websites receive a public key with your consent and signed events you approve or permit
@@ -49,9 +68,15 @@ import { release, source } from '../data/site';
           website decides where to publish them.
         </p>
         <p>
-          In extension {release.version}, profile images are not loaded from their remote hosts, and
-          there’s no image-upload flow. Saving an image URL as profile metadata does not cause an
-          image request from the extension.
+          Saving a profile with a picture address or choosing Refresh picture fetches the image once
+          for your header. The image host sees your IP address and the time. Ostrilo keeps a small
+          copy on this device.
+        </p>
+        <p>
+          When you upload a picture or banner, you confirm a host for that file. Primal, nostr.build
+          or nostrcheck.me receives the image, your IP address and your public key. Ostrilo removes
+          embedded metadata from still images. Animated files keep their metadata. Save your profile
+          to publish the image address.
         </p>
       </section>
       <section id="website">
@@ -78,8 +103,8 @@ import { release, source } from '../data/site';
         <h2>Read the extension’s full policy.</h2>
         <p>
           This page is a readable overview. The{' '}
-          <a href={source('PRIVACY.md')}>extension privacy policy</a>, effective 6 October 2026, is
-          the authoritative document for the extension. It covers storage, sync, files, clipboard,
+          <a href={source('PRIVACY.md')}>{release.version} extension privacy policy</a> is the
+          authoritative document for the extension. It covers storage, sync, files, clipboard,
           network use, permissions, and deletion.
         </p>
         <p>

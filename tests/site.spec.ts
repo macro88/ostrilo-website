@@ -74,7 +74,7 @@ test('navigation, theme, FAQ, and keyboard entry work', async ({ page, browserNa
     .getByRole('navigation', { name: 'Main navigation', exact: true })
     .getByRole('link', { name: 'Roadmap' })
     .click();
-  await expect(page.locator('#next')).toContainText('A recovery path for every key');
+  await expect(page.locator('#next')).toContainText('Signing permissions that follow the key');
   await page.locator('.header-start').click();
   await page.getByText('Do I need an Ostrilo account?').click();
   await expect(page.getByText('No. Your vault lives in the browser.')).toBeVisible();

@@ -1,7 +1,6 @@
 # Content and release sources
 
-Product source reviewed on 7 October 2026 at extension revision
-`d70a0c1e83087a4db6593fc8658912f70767fd6c`.
+Product source reviewed on 1 December 2026 at the [0.11.0 tag](https://github.com/macro88/ostrilo/tree/v0.11.0), commit `ab8b30b330198388f92d3711a26e5c9d8b1970e1`.
 The website is an independent repository. It does not read private extension
 files or fetch product metadata at build time. Refresh the release metadata in
 `src/data/site.ts` together with content when the extension changes.
@@ -11,12 +10,7 @@ roadmap follows the extension's
 `docs/roadmap.md`. The site is promotional: lead with useful capabilities,
 keep unfinished work on the roadmap, and avoid repeating readiness caveats.
 
-Ostrilo 0.9.0 was published in the
-[Chrome Web Store](https://chromewebstore.google.com/detail/ostrilo/nhodljdjlljpapclgcjmhajpgodanchk)
-on 9 October 2026. The public listing and extension repository visibility were
-verified that day. Installation copy leads with the store release, with source
-builds available as an alternative. The product source review above remains
-the basis for capability claims.
+GitHub published [0.11.0 on 1 December](https://github.com/macro88/ostrilo/releases/tag/v0.11.0), [0.10.0 on 3 November](https://github.com/macro88/ostrilo/releases/tag/v0.10.0) and [0.9.0 on 7 October 2026](https://github.com/macro88/ostrilo/releases/tag/v0.9.0). The [Chrome Web Store listing](https://chromewebstore.google.com/detail/ostrilo/nhodljdjlljpapclgcjmhajpgodanchk) showed 0.10.0 on 1 December. The tag matched extension main when checked. Show a next-build preview only when a user-visible change has merged since the latest stable tag.
 
 ## Claims and provenance
 
@@ -28,15 +22,20 @@ the basis for capability claims.
 | Vault encryption and migration           | `docs/vault-storage-format.md`                              |
 | Encrypted first-key backup               | `docs/key-backup.md`, `README.md`                           |
 | Password changes and settings locality   | `docs/roadmap.md`, `CHANGELOG.md`                           |
-| Network, images, sync, and local records | `PRIVACY.md`, effective 6 October 2026                      |
+| Network, images, sync, and local records | `PRIVACY.md`, v0.11.0                                       |
 | Reporting vulnerabilities                | `SECURITY.md`                                               |
 | Built / next / later roadmap             | `docs/roadmap.md` status reconciliation and foundation gaps |
-| Independent review milestone             | `README.md` requirements for 1.0                            |
 | Testing and CI claims                    | `docs/TESTING.md`, `docs/ci-verification.md`                |
 
-The source privacy policy is newer than some README wording: profile images
-are not loaded from remote hosts in 0.9.0, and image uploading was removed.
-Use the policy for this specific behavior. Do not copy the older image claims.
+The [tagged privacy policy](https://github.com/macro88/ostrilo/blob/v0.11.0/PRIVACY.md) describes per-key relay publication, the creation opt-out, uploads to a confirmed host, and passkey credential syncing. The [0.10.0 policy](https://github.com/macro88/ostrilo/blob/v0.10.0/PRIVACY.md) covers the version currently in the store.
+
+The extension README dropped its independent-review row on 9 October 2026
+(`fe504b9`), so the site no longer lists that review on the roadmap. Restore
+it only if the extension documents it again.
+
+Remembered signing rules, high trust, and session grants are not yet tied to a
+key (SEC-028 in `docs/roadmap.md`). Public-key consent is. Keep site copy from
+describing signing permissions as per-key until the roadmap row is done.
 
 ## External primary references
 
@@ -50,7 +49,9 @@ Use the policy for this specific behavior. Do not copy the older image claims.
 
 The original mascot and populated light/dark screenshots were copied from the
 extension source, preserved as source images, and optimized by Astro at build
-time. The social image was copied from `docs/brand/github-social-preview.png`.
+time. The two home captures were refreshed on 4 November 2026 from
+`docs/design-review/screenshots/23-popup-home-populated.png` and its `dark/`
+counterpart, which now show the header's own picture. The social image was copied from `docs/brand/github-social-preview.png`.
 No stock images, regenerated mascot, or external image URLs are used.
 
 The supplied Atlas design handoff is a reference, not a production dependency.

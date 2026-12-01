@@ -31,7 +31,10 @@ import { github, page, release } from '../data/site';
           Explore the source
         </LinkButton>
       </div>
-      <p class="hero-note">Available in the Chrome Web Store. No Ostrilo account needed.</p>
+      <p class="hero-note">
+        Chrome Web Store {release.storeVersion} ·{' '}
+        <a href={page('roadmap/#releases')}>What’s new in {release.version}</a>
+      </p>
     </div>
     <SigningDemo client:visible />
   </section>
@@ -65,8 +68,9 @@ import { github, page, release } from '../data/site';
         <span class="step">01 · Connect</span>
         <h3>Choose who sees your identity.</h3>
         <p>
-          A website asks for your public key. Ostrilo asks for your consent for that site, even when
-          it has a high trust level. You can refuse.
+          A website asks for your public key. Ostrilo asks for your consent for that site and
+          identity, even when it has a high trust level. Switch identities and it asks again. You
+          can refuse.
         </p>
       </li>
       <li>
@@ -99,20 +103,31 @@ import { github, page, release } from '../data/site';
         <ul class="feature-list">
           <li>
             <strong>Keep identities separate.</strong>
-            <p>Create or import keys, give them useful names, and choose your active identity.</p>
+            <p>
+              Create or import keys, give them useful names, and choose your active identity. Your
+              own profile picture shows in the header.
+            </p>
           </li>
           <li>
             <strong>Make trust a deliberate choice.</strong>
             <p>
               Manage permissions for each site and event kind. Allow selected routine events from a
-              trusted site while protected kinds still ask for approval.
+              trusted site while protected kinds still ask for approval. Sharing your public key is
+              approved per identity.
+            </p>
+          </li>
+          <li>
+            <strong>Start fast. Back up when you’re ready.</strong>
+            <p>
+              Quick start sets up an identity with only a password. Back up any key later from
+              Settings as an encrypted file, and Ostrilo checks that the file opens.
             </p>
           </li>
           <li>
             <strong>See the decisions you’ve made.</strong>
             <p>
-              Review signing and public-key disclosure in Activity. Manage your profiles, relays,
-              and security settings in the full options page.
+              Review signing and public-key disclosure in Activity, including why a request was
+              refused. Manage your profiles, relays, and security settings in the full options page.
             </p>
           </li>
         </ul>
