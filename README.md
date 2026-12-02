@@ -43,8 +43,11 @@ Astro Check, Prettier, React Doctor, browser tests, and visual review cover thos
 surfaces separately. A quality score is not a security assessment of the signer.
 
 The installation policy retains a one-day release age, provenance downgrade
-checks, and explicitly allowed build scripts. `chokidar` 5.0.0 and `semver` 7.8.5
-are provenance-attested overrides for older transitive releases. The current
+checks, and explicitly allowed build scripts. The exact-version overrides in
+`pnpm-workspace.yaml` replace older transitive releases: `chokidar` and `semver`
+for compatibility, and `body-parser`, `fast-uri`, `ip-address`, `minimatch`, `qs`,
+`undici`, and `zod` for advisories the audit reported on 4 November 2026. The December release updates Astro, Hono, the Hono Node adapter, and the 7.x line of `cross-spawn` to patched versions. Drop an
+override once the package that needs it ships a patched release. The current
 Astro check, build, and development startup verify their compatibility here.
 
 ## Content and launch
@@ -53,11 +56,7 @@ See [content sources](docs/content-sources.md) before updating claims.
 `src/data/site.ts` holds the reviewed extension version and launch URL.
 `src/data/roadmap.json` holds the source-backed built/next/later groups.
 
-Ostrilo 0.9.0 is available in the
-[Chrome Web Store](https://chromewebstore.google.com/detail/ostrilo/nhodljdjlljpapclgcjmhajpgodanchk),
-published on 9 October 2026. The homepage and getting-started page use the listing
-URL from `release.chromeStoreUrl`. Keep that URL and the reviewed release metadata
-current when releases change.
+[Ostrilo 0.11.0 is available on GitHub](https://github.com/macro88/ostrilo/releases/tag/v0.11.0). The [Chrome Web Store](https://chromewebstore.google.com/detail/ostrilo/nhodljdjlljpapclgcjmhajpgodanchk) offered 0.10.0 on 1 December 2026. Keep the release history and store availability in `src/data/site.ts` current when either changes.
 
 The browser walkthrough is example data only. It never connects to `window.nostr`,
 generates keys, or signs an event. The original mascot, social preview, and

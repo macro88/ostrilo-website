@@ -27,10 +27,11 @@ import { github, source } from '../data/site';
         <h2>Two methods. A familiar interface.</h2>
         <p>
           Check that a provider and the methods you need are available. Ostrilo makes the provider
-          available to top-level HTTPS pages.
+          available to top-level HTTPS pages. Version 0.11.0 lets users publish NIP-65 relay lists
+          in Settings. The browser provider still has no <code>getRelays()</code> method.
         </p>
         <table class="data-table">
-          <caption class="caption">Current Ostrilo browser methods</caption>
+          <caption class="caption">Current Ostrilo browser interface</caption>
           <thead>
             <tr>
               <th scope="col">Method</th>
@@ -50,6 +51,15 @@ import { github, source } from '../data/site';
               </th>
               <td>
                 The event with <code>id</code>, <code>pubkey</code>, and <code>sig</code> added.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>capabilities</code>
+              </th>
+              <td>
+                A frozen <code>&#123; methods &#125;</code> list of what this provider implements,
+                for feature detection without calling a method. It carries no version.
               </td>
             </tr>
           </tbody>
@@ -91,11 +101,28 @@ const signedEvent = await signer.signEvent(&#123;
           limits. Avoid repeated requests that turn consent into a stream of prompts.
         </p>
         <p>
-          Check individual capabilities as your app’s needs grow. The{' '}
-          <a href={source('docs/rpc-error-codes.md')}>RPC reference</a> and{' '}
+          Failures arrive as a documented code in <code>error.message</code>, such as{' '}
+          <code>locked</code>, <code>denied</code>, <code>disclosure_refused</code>, or{' '}
+          <code>approval_failed</code>. Branch on the code, not on wording.
+        </p>
+        <p>
+          Check individual capabilities as your app’s needs grow, with{' '}
+          <code>window.nostr.capabilities.methods</code> or by testing for the function. Other
+          signers may not offer <code>capabilities</code>. The{' '}
+          <a href={source('docs/rpc-error-codes.md')}>RPC reference</a>,{' '}
+          <a href={source('docs/api-versioning.md')}>versioning policy</a>, and{' '}
           <a href={source('src/extension/injected.ts')}>provider source</a> are the starting points
           for integration details. The roadmap tracks additions to protocol support.
         </p>
+        <div class="plain-note">
+          <p>
+            <strong>Changed in 0.10.0.</strong> Consent to read a public key now belongs to one
+            identity. After a user switches keys, <code>getPublicKey()</code> waits on a new prompt
+            and rejects with <code>disclosure_refused</code> if they refuse. If the vault locks
+            while a request is waiting, your app hears <code>locked</code> and can ask again after
+            an unlock. The <a href={source('CHANGELOG.md')}>changelog</a> lists every change.
+          </p>
+        </div>
         <div class="plain-note">
           <p>
             Local development also needs HTTPS. Use the repository’s{' '}

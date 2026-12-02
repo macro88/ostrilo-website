@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import LinkButton from '../components/LinkButton.astro';
 import roadmap from '../data/roadmap.json';
-import { github, release, source } from '../data/site';
+import { github, release, releaseHistory, releaseUrl, source } from '../data/site';
 ---
 
 <Base
@@ -12,22 +12,49 @@ import { github, release, source } from '../data/site';
 >
   <PageIntro label="The roadmap" title="Here’s where Ostrilo stands.">
     <p>
-      The core signer is built. Next come better recovery, deeper protocol support, and more ways to
-      use your identity. This is the readable view of our source roadmap.
+      See what shipped in each release and where Ostrilo is heading. The plans below have no
+      scheduled release dates.
     </p>
   </PageIntro>
   <div class="wrap">
     <div class="roadmap-intro">
       <p>
-        Current extension <code>{release.version}</code> · Pre-1.0
+        GitHub release <code>{release.version}</code> · Pre-1.0
       </p>
       <p>Reviewed {release.reviewed}</p>
+      <p>
+        Chrome Web Store <a href={release.chromeStoreUrl}>{release.storeVersion}</a>
+      </p>
       <p>
         <a href={source('docs/roadmap.md')}>
           Full technical roadmap <span aria-hidden="true">↗</span>
         </a>
       </p>
     </div>
+    <section class="roadmap-group" id="releases" aria-labelledby="releases-title">
+      <header>
+        <h2 id="releases-title">Release history</h2>
+      </header>
+      <ol class="roadmap-items">
+        {releaseHistory.map((entry) => (
+          <li>
+            <h3>Ostrilo {entry.version}</h3>
+            <p>
+              <time datetime={entry.date}>
+                {new Date(entry.date).toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+            </p>
+            <p>{entry.summary}</p>
+            <a href={releaseUrl(entry.version)}>Read the {entry.version} release notes</a>
+          </li>
+        ))}
+      </ol>
+    </section>
     {roadmap.map((group) => (
       <section class="roadmap-group" id={group.id} aria-labelledby={`${group.id}-title`}>
         <header>

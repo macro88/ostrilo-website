@@ -3,7 +3,7 @@
     "id": "built",
     "label": "Built",
     "title": "The local signer foundation.",
-    "description": "Implemented in the current 0.9.0 codebase. The signing, identity, and permission controls at the heart of Ostrilo.",
+    "description": "Available in the GitHub release, alongside the signing and permission controls shared with the Chrome Web Store version.",
     "items": [
       {
         "title": "Sign in and sign events",
@@ -12,55 +12,65 @@
       },
       {
         "title": "Manage multiple identities",
-        "body": "Create and import keys, rename them, switch your active identity, and delete with password re-verification. Private keys are encrypted locally.",
+        "body": "Create and import keys, rename them, switch your active identity, and delete with password re-verification. Private keys are encrypted locally, and your own profile picture appears in the header.",
         "reference": "docs/managing-multiple-keys.md"
       },
       {
         "title": "Control site permissions",
-        "body": "Per-site trust, event-kind rules, session grants, and protected kinds that always require approval. Signing and disclosure decisions appear in Activity.",
+        "body": "Per-site trust, event-kind rules, session grants, and protected kinds that always require approval. Sharing your public key is approved one identity at a time. A site that signs without asking is asked about after 60 requests in a minute. Activity records each decision and why a request was refused.",
         "reference": "src/domain/policy/trust-definitions.ts"
       },
       {
-        "title": "Lock, recover, and manage profiles",
-        "body": "Manual and automatic locking, master-password changes, an encrypted first-key onboarding backup, profile editing, and configurable relays.",
-        "reference": "README.md"
+        "title": "Back up and recover every key",
+        "body": "Save an encrypted backup of any key from Settings, then open the file to check it holds that key. Quick start sets up an identity with just a password and reminds you to back up later. Change your master password without re-importing keys.",
+        "reference": "docs/key-backup.md"
+      },
+      {
+        "title": "Publish profiles and relay lists",
+        "body": "Set read and write relays for each identity. Profile edits reach your write relays. Upload a picture or banner after choosing its host, or use an existing HTTPS image address.",
+        "reference": "CHANGELOG.md"
+      },
+      {
+        "title": "Detect what the provider supports",
+        "body": "A frozen window.nostr.capabilities lists the methods Ostrilo implements. Page-facing errors use documented codes, under a published versioning and deprecation policy.",
+        "reference": "docs/api-versioning.md"
       },
       {
         "title": "Check the build and signing journeys",
-        "body": "Coverage gates, security tests, Chromium browser tests, Chrome and Firefox builds, bundle checks, dependency audits, and secret scanning.",
+        "body": "Coverage gates, security tests, Chromium browser tests with automated accessibility scans in both themes, Chrome and Firefox builds, bundle checks, dependency audits, and secret scanning.",
         "reference": "docs/ci-verification.md"
+      },
+      {
+        "title": "Unlock with a passkey in Chrome",
+        "body": "After auto-lock, use a supported passkey to open the vault. Your master password is still required after a browser restart, every 30 days, and for sensitive key operations.",
+        "reference": "PRIVACY.md"
       }
     ]
   },
   {
     "id": "next",
-    "label": "Next",
+    "label": "Planned",
     "title": "Make the foundation dependable.",
-    "description": "The next steps in recovery, signing clarity, and verification from the source roadmap.",
+    "description": "Open items in the technical roadmap. They have no assigned release.",
     "items": [
       {
-        "title": "A recovery path for every key",
-        "body": "Backup and export for keys added after onboarding, restore outside onboarding, and clearer import/export options. Make it easier to keep every identity portable.",
+        "title": "Signing permissions that follow the key",
+        "body": "Public-key consent is already tied to one identity. Remembered signing rules, high trust, and session grants still apply to every key in the vault. Binding them to the key they were granted under is the next permission change.",
         "reference": "docs/roadmap.md"
       },
       {
-        "title": "Independent security review",
-        "body": "Review the vault, signing path, and RPC privilege boundary. Publish the findings. A planned milestone on the path to 1.0.",
-        "reference": "README.md"
-      },
-      {
         "title": "Further hardening and verification",
-        "body": "Finish sensitive-input isolation and erasure coverage, meter requests that auto-sign, expand accessibility auditing, and work toward reproducible-build checks.",
+        "body": "An in-app way to erase all data, further isolation for sensitive inputs, accessibility checks for the side panel, and a manual screen-reader pass.",
         "reference": "docs/roadmap.md"
       },
       {
         "title": "Better approvals and activity",
-        "body": "Parsed event previews and risk information. Improve activity export and filtering, then add search, date ranges, and CSV export.",
+        "body": "Approval summaries parsed from the event itself, with risk information. Then activity search, date and result filters, and CSV export.",
         "reference": "docs/roadmap.md"
       },
       {
         "title": "A clearer developer surface",
-        "body": "Consistent page-facing errors, accurate API documentation, formal TypeScript definitions, capability detection, and versioning guidance.",
+        "body": "Formal TypeScript definitions for window.nostr, framework snippets, migration guides, and fuller API documentation.",
         "reference": "docs/roadmap.md"
       }
     ]
@@ -73,7 +83,7 @@
     "items": [
       {
         "title": "More protocol depth",
-        "body": "NIP-44 encryption, NIP-42 authentication, NIP-57 validation, NIP-65 relay lists, and NIP-05 verification.",
+        "body": "NIP-44 encryption, NIP-42 authentication, NIP-57 validation, and NIP-05 verification.",
         "reference": "docs/roadmap.md"
       },
       {
@@ -83,7 +93,7 @@
       },
       {
         "title": "Multi-device and advanced key protection",
-        "body": "Authenticated sync, encrypted device transfer, optional seed recovery, and hardware-backed or biometric options are longer-term directions.",
+        "body": "Authenticated sync, encrypted device transfer, optional seed recovery, and broader hardware support are longer-term directions.",
         "reference": "docs/roadmap.md"
       }
     ]
